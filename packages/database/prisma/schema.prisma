@@ -1,0 +1,129 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/client"
+}
+
+model User {
+  email       String   @id @db.VarChar()
+  password    String   @db.VarChar()
+  store       String
+  address     String
+  phone       String
+  note_struct String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt()
+
+  @@map("user")
+}
+
+model Categories {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String   @db.VarChar()
+  status     Boolean  @default(true)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt()
+
+  items Items[]
+
+  @@map("categories")
+}
+
+model Items {
+  id            String   @id @default(uuid()) @db.Uuid
+  name          String   @db.VarChar()
+  selling_price Int
+  buying_price  Int
+  stock         Int
+  minimum_stock Int
+  status        Boolean  @default(true)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt()
+
+  category_id      String            @db.Uuid
+  categories       Categories        @relation(fields: [category_id], references: [id])
+  inventory_stocks InventoryStock[]
+  transactionItems TransactionItem[]
+
+  @@index([category_id])
+  @@map("items")
+}
+
+enum TypeAdjustment {
+  ADD  @map("ADD")
+  DIFF @map("DIFF")
+}
+
+model InventoryStock {
+  id         String         @id @default(uuid()) @db.Uuid
+  item_id    String         @db.Uuid
+  type       TypeAdjustment @default(ADD)
+  quantity   Int
+  note       String         @db.VarChar()
+  created_at DateTime       @default(now())
+  updated_at DateTime       @updatedAt()
+
+  items Items @relation(fields: [item_id], references: [id])
+
+  @@index([item_id])
+  @@map("inventory_stock")
+}
+
+enum TransactionStatus {
+  PENDING   @map("PENDING")
+  SUCCESS   @map("SUCCESS")
+  CANCELLED @map("CANCELLED")
+}
+
+enum PaymentType {
+  CASH     @map("CASH")
+  EWALLET  @map("EWALLET")
+  TRANSFER @map("TRANSFER")
+  QRIS     @map("QRIS")
+}
+
+model Transaction {
+  id              String            @id @default(uuid()) @db.Uuid
+  invoice_number  String            @unique
+  subtotal        Int               @default(0)
+  total           Int               @default(0)
+  payment_receive Int               @default(0)
+  chance          Int               @default(0)
+  payment_type    PaymentType       @default(CASH)
+  payment_proof   String?
+  status          TransactionStatus @default(PENDING)
+  created_at      DateTime          @default(now())
+  updated_at      DateTime          @updatedAt()
+
+  transaction_items TransactionItem[]
+
+  @@index([status])
+  @@index([payment_type])
+  @@map("transactions")
+}
+
+model TransactionItem {
+  id            String   @id @default(uuid()) @db.Uuid
+  item_name     String
+  selling_price Int
+  buying_price  Int
+  quantity      Int
+  subtotal      Int
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt()
+
+  transaction_id String      @db.Uuid
+  transaction    Transaction @relation(fields: [transaction_id], references: [id])
+  item_id        String      @db.Uuid
+  item           Items       @relation(fields: [item_id], references: [id])
+
+  @@index([transaction_id])
+  @@index([item_id])
+  @@map("transaction_items")
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@repo/eslint-config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/base.js",
+  "exports": {
+    "./web": "./src/web.js",
+    "./base": "./src/base.js",
+    "./server": "./src/server.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@repo/prettier-config": "*",
+    "eslint": "^10.4.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-only-warn": "^1.1.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "eslint-plugin-turbo": "^2.7.1",
+    "globals": "^17.6.0",
+    "typescript-eslint": "^8.50.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

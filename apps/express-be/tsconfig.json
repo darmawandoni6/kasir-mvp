@@ -1,0 +1,28 @@
+{
+  "ts-node": {
+    "require": ["tsconfig-paths/register", "dotenv/config"]
+  },
+  "tsc-alias": {
+    "resolveFullPaths": true
+  },
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "resolveJsonModule": true,
+    "typeRoots": ["./node_modules/@types", "./src/types"],
+    "paths": {
+      "@common/*": ["./src/common/*"],
+      "@middleware/*": ["./src/middlewares/*"],
+      "@type/*": ["./src/types/*"],
+      "@config/*": ["./src/config/*"],
+      "@module/*": ["./src/modules/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

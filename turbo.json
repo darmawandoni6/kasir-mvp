@@ -1,0 +1,44 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "globalEnv": [
+    "NODE_ENV",
+    "BACKEND_PORT",
+    "FRONTEND_PORT",
+    "DATABASE_URL",
+    "JWT_SECRET",
+    "VITE_API_URL"
+  ],
+  "globalDependencies": [".env"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "inputs": [".env"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"],
+      "cache": false
+    },
+    "check-types": {
+      "dependsOn": ["^check-types"]
+    },
+    "db:migrate:dev": {
+      "cache": false
+    },
+    "db:deploy": {
+      "cache": false
+    },
+    "generate": {
+      "inputs": ["prisma/schema.prisma"],
+      "env": ["DATABASE_URL"],
+      "outputs": ["node_modules/.prisma/**"], // Menyimpan hasil generate ke cache
+      "cache": false
+    }
+  }
+}
